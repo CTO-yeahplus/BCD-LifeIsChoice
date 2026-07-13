@@ -20,7 +20,7 @@
   - `ops/HIDDEN_ENDING_HINT_POLICY.md`: 힌트 은닉 규칙·최초발견자 이벤트 플로우·리허설 결과 표·잔여 blocked 사유 문서화.
 - 상태: `blocked`. 사유: DoD("커뮤니티 UGC 발생 관측")는 정의상 프로덕트 출시 + 실사용자 트래픽이 있어야 관측 가능 — 코드로 대체 불가능한 항목. 추가로 (1) Supabase 프로젝트 미보유(S0.1.1), (2) S0.2.2 player_flags 스키마 미확정으로 Edge Function 자격검증이 스텁 상태.
 - 다음 후보: `S5.1.1`(스토어 심사 대응) → `S5.1.3`(로컬라이징·ASO) → `S6.3.1`/`S6.3.2`. 단, S0 파운데이션 4건(S0.1.1/S0.1.2/S0.2.1/S0.3.1) 중 하나라도 사람이 크리덴셜을 풀면 다음 실행에서 그쪽이 우선순위상 더 앞설 수 있음(§2 규칙상 낮은 스프린트 우선) — 실제로는 스프린트 넘버가 낮아도 현재 blocked이므로 재평가 시점에 pending으로 복귀해야 후보에 다시 포함됨.
-- ⏳ push 대기: `.env`에 GitHub 크리덴셜 미설정. 로컬 커밋만 유지.
+- ✅ push 완료(사람이 `.env`에 GitHub 크리덴셜 설정 후 요청): `origin`을 `https://github.com/CTO-yeahplus/BCD-LifeIsChoice.git`으로 세팅(원격 저장소가 비어 있어 기존 로컬 커밋 전체를 시딩), `git push -u origin main` 성공. 이후 로컬 remote URL은 토큰 없는 형태로 되돌려 놓음(토큰은 다음 실행마다 `.env`에서 재주입하는 방식).
 
 ---
 
