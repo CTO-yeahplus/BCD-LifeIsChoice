@@ -1,0 +1,1842 @@
+{
+  "meta": {
+    "project": "BCD",
+    "total": 108,
+    "generated": "2026-07-13",
+    "interval_min": 30
+  },
+  "stories": [
+    {
+      "id": "S0.1.1",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.1",
+      "epic_name": "개발 인프라·환경 실배선",
+      "title": "Supabase 3환경(dev/staging/prod) + 시크릿 관리",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "3환경 앱 접속 성공, 시크릿 Secret Manager 관리",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.1.2",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.1",
+      "epic_name": "개발 인프라·환경 실배선",
+      "title": "Flutter 모노레포 + flavor + Riverpod 스캐폴딩",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "flutter run --flavor dev 3환경 빌드 성공",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.1.3",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.1",
+      "epic_name": "개발 인프라·환경 실배선",
+      "title": "CI/CD(GitHub Actions) + 마이그레이션 자동적용 + 스토어 내부배포",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.1",
+        "S0.1.2"
+      ],
+      "dod": "main 머지 시 dev 자동 배포",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.2.1",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.2",
+      "epic_name": "데이터·스토리그래프 스키마",
+      "title": "스토리 그래프 스키마(works/episodes/nodes/choices/edges/flags/endings)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "ERD+마이그레이션 적용, GDD §3 표현 가능",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.2.2",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.2",
+      "epic_name": "데이터·스토리그래프 스키마",
+      "title": "플레이어 상태 스키마(session/choices/affinity/flag/bound_novels)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "세션 선택·호감도·플래그 시간순 복원",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.3.1",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.3",
+      "epic_name": "이미지 일관성 PoC (Go/No-Go)",
+      "title": "이미지 API 후보 2~3종 실배선 + character ref 검증",
+      "area": "ART",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "각 API로 앵커 시트(정면·측면·표정6종) 생성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.3.2",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.3",
+      "epic_name": "이미지 일관성 PoC (Go/No-Go)",
+      "title": "캐릭터 앵커 파이프라인(앵커→변형 컷 생성)",
+      "area": "ART",
+      "priority": "P0",
+      "depends_on": [
+        "S0.3.1"
+      ],
+      "dod": "앵커1개로 20컷, 동일인 인지 가능",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.4.1",
+      "sprint": "S0",
+      "phase": "P0",
+      "epic": "E0.4",
+      "epic_name": "Claude 파이프라인 기반 배선",
+      "title": "EF 공통 Claude 클라이언트(재시도·타임아웃·티어 라우팅)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.1"
+      ],
+      "dod": "dev 실호출 성공, 티어 라우팅 동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.2.3",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.2",
+      "epic_name": "데이터·스토리그래프 스키마",
+      "title": "지연 발현 모델(deferred_effects 조건·발현시점)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "3화 선택→9화 발현 데이터 정의·조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.2.4",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.2",
+      "epic_name": "데이터·스토리그래프 스키마",
+      "title": "RLS 행수준 보안 실적용",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.2"
+      ],
+      "dod": "타 유저 데이터 접근 실차단(테스트 통과)",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.3.3",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.3",
+      "epic_name": "이미지 일관성 PoC (Go/No-Go)",
+      "title": "레이어 합성 시스템 PoC(배경+캐릭터+프레임 합성)",
+      "area": "ART",
+      "priority": "P0",
+      "depends_on": [
+        "S0.3.2"
+      ],
+      "dod": "합성컷과 풀생성컷 구분 어려움",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.3.4",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.3",
+      "epic_name": "이미지 일관성 PoC (Go/No-Go)",
+      "title": "★블라인드 일관성 테스트(통과율 ≥90% = Go/No-Go)",
+      "area": "PM",
+      "priority": "P0",
+      "depends_on": [
+        "S0.3.2",
+        "S0.3.3"
+      ],
+      "dod": "통과율 ≥90%→Go / 미달→레이어합성 피벗 결정",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.4.2",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.4",
+      "epic_name": "Claude 파이프라인 기반 배선",
+      "title": "프롬프트 캐싱 구조(바이블+시트+경로, 회차 compaction)",
+      "area": "AI",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.1"
+      ],
+      "dod": "캐시 히트 시 토큰·비용 절감 실측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.4.3",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.4",
+      "epic_name": "Claude 파이프라인 기반 배선",
+      "title": "AI 원가 계측 배선(ai_usage 기록·집계)",
+      "area": "AI",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.1"
+      ],
+      "dod": "기능별 AI 원가 대시보드 조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.1.1",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.1",
+      "epic_name": "인증·온보딩",
+      "title": "Supabase Auth 실배선(애플/구글/카카오·이메일)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.1"
+      ],
+      "dod": "3환경 실로그인",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.1.2",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.1",
+      "epic_name": "인증·온보딩",
+      "title": "온보딩(취향 선택→첫 작품 추천)",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.1.1"
+      ],
+      "dod": "신규 유저 3탭 내 첫 회차 진입",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.2.1",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.2",
+      "epic_name": "리더 코어(컷 뷰어·분기)",
+      "title": "세로 스크롤 컷 뷰어 + CDN 프리페치·캐시",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.5"
+      ],
+      "dod": "회차 25~40컷 끊김 없는 스크롤",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.2.2",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.2",
+      "epic_name": "리더 코어(컷 뷰어·분기)",
+      "title": "분기점 엔진(L1 무료 선택→기록→이동)",
+      "area": "FE/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.2"
+      ],
+      "dod": "분기 2~3개 완주, 경로 DB 실기록",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.2.3",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.2",
+      "epic_name": "리더 코어(컷 뷰어·분기)",
+      "title": "선택 연출(배경 블러+심박 햅틱+반응 컷)",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.2.2"
+      ],
+      "dod": "선택 시 햅틱·블러 동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.2.4",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.2",
+      "epic_name": "리더 코어(컷 뷰어·분기)",
+      "title": "클리프행어 회차 엔드 + 다음 회차 진입",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.2.2"
+      ],
+      "dod": "회차 말미 클리프행어 노출",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.3.1",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.3",
+      "epic_name": "관계·상태 시스템",
+      "title": "호감도 엔진(게이지 변화·관계 스테이지 승급)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.2"
+      ],
+      "dod": "선택에 따라 게이지·스테이지 실변화",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.5.1",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.5",
+      "epic_name": "시드 콘텐츠 제작(5편)",
+      "title": "시드5편 세계관·분기 설계 + 과금 배치 초안",
+      "area": "OPS",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "5편 각 12회차↑ 그래프 완성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.6.1",
+      "sprint": "S1",
+      "phase": "P1",
+      "epic": "E1.6",
+      "epic_name": "기본 계측",
+      "title": "분석 SDK + 코어 이벤트(회차·선택·이탈·엔딩)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.3"
+      ],
+      "dod": "실플레이 이벤트 대시보드 수집",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.1.4",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.1",
+      "epic_name": "개발 인프라·환경 실배선",
+      "title": "관측성 배선(Sentry·구조화 로깅·EF 로그)",
+      "area": "INFRA",
+      "priority": "P1",
+      "depends_on": [
+        "S0.1.3"
+      ],
+      "dod": "테스트 크래시가 Sentry에 실수집",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.1.5",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.1",
+      "epic_name": "개발 인프라·환경 실배선",
+      "title": "CDN + Storage 버킷·캐시 정책",
+      "area": "INFRA",
+      "priority": "P1",
+      "depends_on": [
+        "S0.1.1"
+      ],
+      "dod": "샘플 이미지 CDN 경유 서빙",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.2.5",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.2",
+      "epic_name": "데이터·스토리그래프 스키마",
+      "title": "시드 임포트 포맷 + 임포터",
+      "area": "DATA",
+      "priority": "P1",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "샘플 작품 파일→DB 임포트",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.3.5",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.3",
+      "epic_name": "이미지 일관성 PoC (Go/No-Go)",
+      "title": "컷 생성 원가 측정 + 회차당 풀생성 5~8컷 제한",
+      "area": "ART",
+      "priority": "P1",
+      "depends_on": [
+        "S0.3.2"
+      ],
+      "dod": "회차1편 아트 원가 추정치 산출",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S0.4.4",
+      "sprint": "S1",
+      "phase": "P0",
+      "epic": "E0.4",
+      "epic_name": "Claude 파이프라인 기반 배선",
+      "title": "스토리 바이블 컨텍스트 스키마 정의",
+      "area": "AI",
+      "priority": "P1",
+      "depends_on": [
+        "S0.4.2"
+      ],
+      "dod": "L3·크리에이터 공유 컨텍스트 포맷 확정",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.2.5",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.2",
+      "epic_name": "리더 코어(컷 뷰어·분기)",
+      "title": "이어하기/세션 복원",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.2.2"
+      ],
+      "dod": "강제종료 후 정확 복원",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.3.2",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.3",
+      "epic_name": "관계·상태 시스템",
+      "title": "호감도 피드백 연출(하트·승급 연출)",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.3.1"
+      ],
+      "dod": "승급 시 전용 연출 재생",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.3.3",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.3",
+      "epic_name": "관계·상태 시스템",
+      "title": "평판/신분 플래그 엔진(분기 개방 조건)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "플래그 조건 분기 잠금/개방",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.3.4",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.3",
+      "epic_name": "관계·상태 시스템",
+      "title": "지연 발현 실행기(이전 선택 후속 회차 트리거)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.3",
+        "S1.3.3"
+      ],
+      "dod": "3화 친절→9화 구원 실동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.1",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "엔딩 판정 엔진(플래그·호감도→등급 결정)",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.3.3"
+      ],
+      "dod": "경로별 다른 엔딩 실도달",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.2",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "★나의 그래픽 노벨 제본 생성(경로 컷+표지→Storage)",
+      "area": "BE/ART",
+      "priority": "P0",
+      "depends_on": [
+        "S1.4.1",
+        "S0.3.3"
+      ],
+      "dod": "완주 시 제본이 서재에 영구 소장",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.3",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "서재(제본 컬렉션) 뷰·재열람",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.4.2"
+      ],
+      "dod": "서재에서 제본 다시 읽기",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.4",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "분기 지도(간 길 컬러/못 간 길 자물쇠)",
+      "area": "FE/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.4.1"
+      ],
+      "dod": "완주 작품 트리 지도 표시",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.5.2",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.5",
+      "epic_name": "시드 콘텐츠 제작(5편)",
+      "title": "5편 앵커+컷 전량 사전생성→CDN",
+      "area": "ART",
+      "priority": "P0",
+      "depends_on": [
+        "S0.3.2",
+        "S1.5.1"
+      ],
+      "dod": "5편 전 컷 CDN 서빙",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.5.3",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.5",
+      "epic_name": "시드 콘텐츠 제작(5편)",
+      "title": "시드 임포트·QA(데드엔드·플래그 모순 점검)",
+      "area": "PM",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.5",
+        "S1.5.1"
+      ],
+      "dod": "5편 완주 경로 전수 통과",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.1.3",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.1",
+      "epic_name": "인증·온보딩",
+      "title": "게스트 플레이(가입 전 1화 체험→가입 승계)",
+      "area": "FE",
+      "priority": "P1",
+      "depends_on": [
+        "S1.1.1"
+      ],
+      "dod": "비로그인 1화 플레이, 가입 시 승계",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.5",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "선택 회고(운명을 바꾼 선택 3개 리플레이)",
+      "area": "FE",
+      "priority": "P1",
+      "depends_on": [
+        "S1.3.4"
+      ],
+      "dod": "엔딩 후 지연발현 선택 하이라이트",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.6",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "엔딩 희귀도 표기(도달자 %)·실시간 집계",
+      "area": "FE/BE",
+      "priority": "P1",
+      "depends_on": [
+        "S1.4.1"
+      ],
+      "dod": "실제 도달 분포 기반 % 표시",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.4.7",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.4",
+      "epic_name": "엔딩 & 제본 시스템",
+      "title": "컬렉션 갤러리(스페셜컷·엔딩카드·의상 도감)",
+      "area": "FE/BE",
+      "priority": "P1",
+      "depends_on": [
+        "S1.4.3"
+      ],
+      "dod": "작품 횡단 해금 아이템 도감 축적",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S1.6.2",
+      "sprint": "S2",
+      "phase": "P1",
+      "epic": "E1.6",
+      "epic_name": "기본 계측",
+      "title": "이탈지점·완독률 퍼널 대시보드",
+      "area": "DATA",
+      "priority": "P1",
+      "depends_on": [
+        "S1.6.1"
+      ],
+      "dod": "회차별 이탈 곡선 조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "IAP 실배선 + 코인 상품 + 첫구매 2배 패키지",
+      "area": "BE/FE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.1"
+      ],
+      "dod": "샌드박스 실결제→코인 지급",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "영수증 서버검증 + 코인 원장 트랜잭션",
+      "area": "BE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.1.1"
+      ],
+      "dod": "위조 영수증 거부, 잔액 정합",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "L2 프리미엄 선택지 소비(무과금 완주 가능 검증)",
+      "area": "BE/FE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.1.2",
+        "S1.2.2"
+      ],
+      "dod": "코인 차감→프리미엄 분기 개방",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.6",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "첫 결제 퍼널 계측(노출→클릭→결제)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S2.1.1",
+        "S1.6.1"
+      ],
+      "dod": "결제 전환율 기반선 수집",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.2.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.2",
+      "epic_name": "구독 설렘 무제한 패스",
+      "title": "구독 상품(₩9,900/월) IAP + 상태관리",
+      "area": "BE/FE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.1.1"
+      ],
+      "dod": "샌드박스 구독→혜택 활성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.2.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.2",
+      "epic_name": "구독 설렘 무제한 패스",
+      "title": "L3 자유입력 전개 생성(/claude-freeform)",
+      "area": "AI/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.2",
+        "S2.2.1"
+      ],
+      "dod": "자유입력→세계관 정합 전개, 원가 격리",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.2.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.2",
+      "epic_name": "구독 설렘 무제한 패스",
+      "title": "L3 가드레일(세계관 이탈 흡수, 거부 금지)",
+      "area": "AI",
+      "priority": "P0",
+      "depends_on": [
+        "S2.2.2"
+      ],
+      "dod": "이탈 입력이 몰입 유지한 채 흡수",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.3.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.3",
+      "epic_name": "결제 트리거 심화",
+      "title": "감정 피크 과금 배치 가이드 확정→시드 적용",
+      "area": "OPS",
+      "priority": "P0",
+      "depends_on": [
+        "S1.5.1"
+      ],
+      "dod": "가이드 문서 + 시드5편 재배치 검증",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.4.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.4",
+      "epic_name": "엔딩카드 & 딥링크 바이럴",
+      "title": "엔딩카드 3종 자동생성(/ending-card, 희귀도 프레임)",
+      "area": "BE/ART",
+      "priority": "P0",
+      "depends_on": [
+        "S1.4.1"
+      ],
+      "dod": "엔딩 도달 시 3종 실생성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.4.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.4",
+      "epic_name": "엔딩카드 & 딥링크 바이럴",
+      "title": "딥링크 랜딩(웹 3컷 미리보기→설치→진입)",
+      "area": "INFRA/FE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.1"
+      ],
+      "dod": "공유→웹미리보기→설치→작품 진입",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.4.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.4",
+      "epic_name": "엔딩카드 & 딥링크 바이럴",
+      "title": "첫 공유 20코인 보상(1회·스팸방지)",
+      "area": "FE/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.1"
+      ],
+      "dod": "첫 공유 시 1회 지급",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.4.4",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.4",
+      "epic_name": "엔딩카드 & 딥링크 바이럴",
+      "title": "전 공유물 UTM+딥링크 계측(K-factor)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.2"
+      ],
+      "dod": "공유율≥8%·전환≥15% 대시보드",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.4.5",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.4",
+      "epic_name": "엔딩카드 & 딥링크 바이럴",
+      "title": "회차 말미 선택 통계 카드(Realtime·공유 가능)",
+      "area": "FE/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.2.2"
+      ],
+      "dod": "실시간 통계 표시 + 공유 유닛",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.5.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.5",
+      "epic_name": "크리에이터 에디터 베타",
+      "title": "세계관 위저드(템플릿→AI 시놉·관계도·분기 3안)",
+      "area": "FE/AI",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.4"
+      ],
+      "dod": "템플릿→AI 3안→채택 동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.5.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.5",
+      "epic_name": "크리에이터 에디터 베타",
+      "title": "분기 에디터 트리 뷰(노드 편집·결과 3안 제안)",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.2.1"
+      ],
+      "dod": "트리로 회차 그래프 작성→저장",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.5.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.5",
+      "epic_name": "크리에이터 에디터 베타",
+      "title": "일관성 검사기(플래그모순·개연성·미회수 떡밥)",
+      "area": "AI/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.5.2"
+      ],
+      "dod": "의도적 모순 그래프에서 이슈 검출",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.5.4",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.5",
+      "epic_name": "크리에이터 에디터 베타",
+      "title": "발행 파이프라인(승인→컷 사전생성→CDN 게시)",
+      "area": "BE/ART",
+      "priority": "P0",
+      "depends_on": [
+        "S2.5.2",
+        "S0.3.2"
+      ],
+      "dod": "창작자 1인 실발행→독자 플레이",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.6.1",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.6",
+      "epic_name": "모더레이션 & 콘텐츠 정책",
+      "title": "입출력 양방향 모더레이션(위반 시 무중단 재생성)",
+      "area": "AI/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.1"
+      ],
+      "dod": "위반→무중단 재생성, 반복만 안내",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.6.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.6",
+      "epic_name": "모더레이션 & 콘텐츠 정책",
+      "title": "L3 15금 초과 시 장면전환·페이드아웃 처리",
+      "area": "AI",
+      "priority": "P0",
+      "depends_on": [
+        "S2.2.2",
+        "S2.6.1"
+      ],
+      "dod": "수위 초과 입력 몰입 유지 페이드",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.4",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "무료 코인 수급(출석·광고·첫공유) + 리워드 광고",
+      "area": "BE/FE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.1.2"
+      ],
+      "dod": "일 상한 내 무료 코인 지급",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.1.5",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.1",
+      "epic_name": "코인 이코노미 & 결제",
+      "title": "스페셜컷·미리보기·루트점프 소비처",
+      "area": "BE/FE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.1.2"
+      ],
+      "dod": "각 소비처 실동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.2.4",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.2",
+      "epic_name": "구독 설렘 무제한 패스",
+      "title": "비구독 잠금 노출 + 월1회 체험권(전환 트리거)",
+      "area": "FE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.2.1"
+      ],
+      "dod": "잠금→체험→구독 퍼널 동작",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.2.5",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.2",
+      "epic_name": "구독 설렘 무제한 패스",
+      "title": "구독 혜택 배선(이미지 우선·광고제거·300코인·뱃지)",
+      "area": "BE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.2.1"
+      ],
+      "dod": "구독 상태에 따라 혜택 적용",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.3.2",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.3",
+      "epic_name": "결제 트리거 심화",
+      "title": "엔딩 게이트 예고 + 소셜 증거(91% 만족)",
+      "area": "FE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.1.3"
+      ],
+      "dod": "게이트 예고·소셜 증거 표시",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.3.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.3",
+      "epic_name": "결제 트리거 심화",
+      "title": "선택 후회 보험(10초 되돌리기 30코인)",
+      "area": "FE/BE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.1.2"
+      ],
+      "dod": "되돌리기 실동작·과금",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.5.5",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.5",
+      "epic_name": "크리에이터 에디터 베타",
+      "title": "선택 데이터 대시보드(창작자용)",
+      "area": "FE/DATA",
+      "priority": "P1",
+      "depends_on": [
+        "S2.5.4",
+        "S1.6.1"
+      ],
+      "dod": "창작자 자기 작품 데이터 조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S2.6.3",
+      "sprint": "S3",
+      "phase": "P2",
+      "epic": "E2.6",
+      "epic_name": "모더레이션 & 콘텐츠 정책",
+      "title": "발행물 그래프 스캔 + 신고 24h SLA",
+      "area": "BE/OPS",
+      "priority": "P1",
+      "depends_on": [
+        "S2.5.4"
+      ],
+      "dod": "신고→검토 큐→조치 흐름",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.1.1",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.1",
+      "epic_name": "베타 운영 인프라",
+      "title": "초대·화이트리스트 + 인앱 피드백 + 강제 업데이트",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.3"
+      ],
+      "dod": "초대코드 진입, 인앱 피드백 수집",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.1.2",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.1",
+      "epic_name": "베타 운영 인프라",
+      "title": "로판 커뮤니티 500명 모집 운영",
+      "area": "OPS",
+      "priority": "P0",
+      "depends_on": [
+        "S3.1.1"
+      ],
+      "dod": "500명 실접속",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.1.3",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.1",
+      "epic_name": "베타 운영 인프라",
+      "title": "부하·비용 예측(동접·AI 호출량 시뮬)",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.4.3"
+      ],
+      "dod": "500명 부하 안정, 비용 추정",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.2.1",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.2",
+      "epic_name": "KPI 계측 완비 & 대시보드",
+      "title": "전 KPI 통합 대시보드(완독·공유·결제·구독·ARPPU·원가율·K)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.4",
+        "S2.1.6"
+      ],
+      "dod": "단일 대시보드 전 KPI 실시간 조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.2.2",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.2",
+      "epic_name": "KPI 계측 완비 & 대시보드",
+      "title": "코호트·퍼널·리텐션(D1/D7/D30)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S1.6.1"
+      ],
+      "dod": "코호트별 리텐션 곡선",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.3.1",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.3",
+      "epic_name": "안정화 & 성능",
+      "title": "크래시프리 ≥99%(Sentry 소진·저사양 QA)",
+      "area": "FE/INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S0.1.4"
+      ],
+      "dod": "크래시프리율 ≥99%",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.3.2",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.3",
+      "epic_name": "안정화 & 성능",
+      "title": "컷 로딩·스크롤 성능 최적화",
+      "area": "FE",
+      "priority": "P0",
+      "depends_on": [
+        "S1.2.1"
+      ],
+      "dod": "회차 진입 로딩 목표시간 달성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.4.1",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.4",
+      "epic_name": "콘텐츠·과금 튜닝",
+      "title": "베타 데이터로 과금 배치·엔딩 밸런스 튜닝",
+      "area": "PM",
+      "priority": "P0",
+      "depends_on": [
+        "S3.2.1"
+      ],
+      "dod": "완독률·결제전환 개선 반영",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.2.3",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.2",
+      "epic_name": "KPI 계측 완비 & 대시보드",
+      "title": "A/B 테스트 프레임(과금·카드·문구)",
+      "area": "DATA",
+      "priority": "P1",
+      "depends_on": [
+        "S3.2.1"
+      ],
+      "dod": "실험군 분기·지표 비교",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.3.3",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.3",
+      "epic_name": "안정화 & 성능",
+      "title": "EF·DB 쿼리 튜닝 + 프롬프트 캐시 히트율 개선",
+      "area": "BE",
+      "priority": "P1",
+      "depends_on": [
+        "S0.4.2"
+      ],
+      "dod": "p95 응답·캐시 히트율 목표",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S3.4.2",
+      "sprint": "S4",
+      "phase": "P3",
+      "epic": "E3.4",
+      "epic_name": "콘텐츠·과금 튜닝",
+      "title": "히든 엔딩 힌트 은닉 + 최초발견자 이벤트 리허설",
+      "area": "OPS",
+      "priority": "P1",
+      "depends_on": [],
+      "dod": "커뮤니티 UGC 발생 관측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.1.1",
+      "sprint": "S5",
+      "phase": "P4",
+      "epic": "E4.1",
+      "epic_name": "창작자 정산 시스템",
+      "title": "매출 귀속·정산 원장(작품별 매출→70% 배분)",
+      "area": "BE/DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S2.1.2"
+      ],
+      "dod": "매출→배분액 정확 산출, 감사 로그",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.1.2",
+      "sprint": "S5",
+      "phase": "P4",
+      "epic": "E4.1",
+      "epic_name": "창작자 정산 시스템",
+      "title": "실지급 파이프라인(/payout, 개런티+보너스+원천징수)",
+      "area": "BE/OPS",
+      "priority": "P0",
+      "depends_on": [
+        "S4.1.1"
+      ],
+      "dod": "staging 검증 후 창작자 1인 실지급",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.1.3",
+      "sprint": "S5",
+      "phase": "P4",
+      "epic": "E4.1",
+      "epic_name": "창작자 정산 시스템",
+      "title": "시드 30편 계약 관리(12회차·엔딩5종·90일 독점)",
+      "area": "OPS",
+      "priority": "P0",
+      "depends_on": [
+        "S2.3.1"
+      ],
+      "dod": "계약 대시보드 + 조건 이행 추적",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.1.4",
+      "sprint": "S5",
+      "phase": "P4",
+      "epic": "E4.1",
+      "epic_name": "창작자 정산 시스템",
+      "title": "창작자 정산 대시보드(매출·배분·지급)",
+      "area": "FE",
+      "priority": "P1",
+      "depends_on": [
+        "S4.1.1"
+      ],
+      "dod": "창작자 자기 수익 조회",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.2.1",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.2",
+      "epic_name": "성장 기능 1차",
+      "title": "너라면? 선택 비교(웹 1택 + 친구 일치율)",
+      "area": "FE/BE",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.2"
+      ],
+      "dod": "웹1택→결과 앱 유도, K기여 계측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.3.1",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.3",
+      "epic_name": "확장 계측·최적화",
+      "title": "K-factor 실측·드라이브(목표 ≥0.2)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S2.4.4"
+      ],
+      "dod": "공유·초대 기반 K-factor 계측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.2.2",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.2",
+      "epic_name": "성장 기능 1차",
+      "title": "되돌리기·루트점프 정식화 + 2회차 기시감 스킵",
+      "area": "FE/BE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.3.3"
+      ],
+      "dod": "재플레이 매출 계측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.2.3",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.2",
+      "epic_name": "성장 기능 1차",
+      "title": "시즌 패스(신작 회차 선행 열람) IAP",
+      "area": "BE/FE",
+      "priority": "P1",
+      "depends_on": [
+        "S2.1.1"
+      ],
+      "dod": "시즌패스 구매→선행 열람",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.2.4",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.2",
+      "epic_name": "성장 기능 1차",
+      "title": "창작자 후원(팬 직접 개런티) + 수수료",
+      "area": "BE/FE",
+      "priority": "P1",
+      "depends_on": [
+        "S4.1.1"
+      ],
+      "dod": "후원 결제→창작자 귀속",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S4.3.2",
+      "sprint": "S6",
+      "phase": "P4",
+      "epic": "E4.3",
+      "epic_name": "확장 계측·최적화",
+      "title": "AI 원가율 최적화(<매출 40%)",
+      "area": "AI",
+      "priority": "P1",
+      "depends_on": [
+        "S0.4.3"
+      ],
+      "dod": "원가율 추이 개선",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.1.1",
+      "sprint": "S7",
+      "phase": "P5",
+      "epic": "E5.1",
+      "epic_name": "정식 출시 준비",
+      "title": "스토어 심사 대응(15금 이점·정책·UA 채널)",
+      "area": "OPS",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "애플/구글 정식 심사 통과",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.1.2",
+      "sprint": "S7",
+      "phase": "P5",
+      "epic": "E5.1",
+      "epic_name": "정식 출시 준비",
+      "title": "prod 스케일·비용 최적화·장애 런북·온콜",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S3.1.3"
+      ],
+      "dod": "prod 부하테스트 통과, 런북 완비",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.1.3",
+      "sprint": "S7",
+      "phase": "P5",
+      "epic": "E5.1",
+      "epic_name": "정식 출시 준비",
+      "title": "로컬라이징·ASO·스토어 메타",
+      "area": "FE/OPS",
+      "priority": "P0",
+      "depends_on": [],
+      "dod": "스토어 페이지 완성",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.2.1",
+      "sprint": "S8",
+      "phase": "P5",
+      "epic": "E5.2",
+      "epic_name": "포크/리믹스(콘텐츠 증식)",
+      "title": "분기점 이어쓰기(Claude 보조)→파생작 발행",
+      "area": "FE/BE/AI",
+      "priority": "P1",
+      "depends_on": [
+        "S2.5.4"
+      ],
+      "dod": "포크→파생작 발행 흐름",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.2.2",
+      "sprint": "S8",
+      "phase": "P5",
+      "epic": "E5.2",
+      "epic_name": "포크/리믹스(콘텐츠 증식)",
+      "title": "파생작 매출 20% 원작자 귀속 + 포크 옵션",
+      "area": "BE",
+      "priority": "P1",
+      "depends_on": [
+        "S4.1.1",
+        "S5.2.1"
+      ],
+      "dod": "파생 매출 배분 정확",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.2.3",
+      "sprint": "S8",
+      "phase": "P5",
+      "epic": "E5.2",
+      "epic_name": "포크/리믹스(콘텐츠 증식)",
+      "title": "파생 트리 시각화(갈라진 이야기 N개)",
+      "area": "FE",
+      "priority": "P2",
+      "depends_on": [
+        "S5.2.1"
+      ],
+      "dod": "원작별 파생 우주 표시",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.5.2",
+      "sprint": "S9",
+      "phase": "P5",
+      "epic": "E5.5",
+      "epic_name": "커뮤니티·바이럴 심화",
+      "title": "K-factor 0.35 드라이브(공유물 전환 A/B)",
+      "area": "DATA",
+      "priority": "P0",
+      "depends_on": [
+        "S4.3.1"
+      ],
+      "dod": "K-factor 추이 목표 접근",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.5.1",
+      "sprint": "S9",
+      "phase": "P5",
+      "epic": "E5.5",
+      "epic_name": "커뮤니티·바이럴 심화",
+      "title": "히든 엔딩 최초 발견자 이벤트 정식 운영",
+      "area": "OPS",
+      "priority": "P1",
+      "depends_on": [
+        "S3.4.2"
+      ],
+      "dod": "UGC 게시물 수 계측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.3.1",
+      "sprint": "S9",
+      "phase": "P5",
+      "epic": "E5.3",
+      "epic_name": "숏폼 자동 클립",
+      "title": "하이라이트 15초 세로영상 자동조립(자막·BGM·규격)",
+      "area": "BE/ART",
+      "priority": "P2",
+      "depends_on": [
+        "S1.3.2"
+      ],
+      "dod": "플레이→클립 자동생성→공유, 경유 설치 계측",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.4.1",
+      "sprint": "S9",
+      "phase": "P5",
+      "epic": "E5.4",
+      "epic_name": "실물 제본 & 굿즈",
+      "title": "실물 제본 주문(인쇄 파트너·주소·결제·배송추적)",
+      "area": "BE/OPS",
+      "priority": "P2",
+      "depends_on": [
+        "S1.4.2"
+      ],
+      "dod": "제본 PDF→인쇄주문→배송 1건",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S5.4.2",
+      "sprint": "S9",
+      "phase": "P5",
+      "epic": "E5.4",
+      "epic_name": "실물 제본 & 굿즈",
+      "title": "굿즈(아크릴·포토카드) 온디맨드",
+      "area": "OPS",
+      "priority": "P2",
+      "depends_on": [
+        "S2.4.1"
+      ],
+      "dod": "굿즈 주문 흐름",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.1.1",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.1",
+      "epic_name": "운영 안정화",
+      "title": "SLA·모니터링·자동스케일·비용알림 상시화",
+      "area": "INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S5.1.2"
+      ],
+      "dod": "장애 MTTR·가용성 목표",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.1.2",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.1",
+      "epic_name": "운영 안정화",
+      "title": "AI 원가율 상시 <40% 유지",
+      "area": "AI/INFRA",
+      "priority": "P0",
+      "depends_on": [
+        "S4.3.2"
+      ],
+      "dod": "월간 원가율 목표 유지",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.2.1",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.2",
+      "epic_name": "콘텐츠 생태계 확장",
+      "title": "창작자 온보딩·랭킹·인센티브 상시화 + 연재 증축",
+      "area": "OPS",
+      "priority": "P1",
+      "depends_on": [
+        "S4.1.3"
+      ],
+      "dod": "창작자 유입·리텐션 지표",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.2.2",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.2",
+      "epic_name": "콘텐츠 생태계 확장",
+      "title": "시드 30편 손익분기 추적(90일 내 ≥10편)",
+      "area": "DATA",
+      "priority": "P1",
+      "depends_on": [
+        "S4.1.1"
+      ],
+      "dod": "손익분기 도달 편수 대시보드",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.3.1",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.3",
+      "epic_name": "지속 성장",
+      "title": "시즌 이벤트·서브장르 확장(회귀/빙의/계약/육아 순환)",
+      "area": "PM",
+      "priority": "P1",
+      "depends_on": [],
+      "dod": "시즌별 신작·매출 사이클",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    },
+    {
+      "id": "S6.3.2",
+      "sprint": "S10",
+      "phase": "P6",
+      "epic": "E6.3",
+      "epic_name": "지속 성장",
+      "title": "(미래) ML 재개 시 자체 LoRA 마이그레이션 검토",
+      "area": "PM",
+      "priority": "P2",
+      "depends_on": [],
+      "dod": "마이그레이션 타당성 리포트",
+      "status": "pending",
+      "commit": null,
+      "note": null
+    }
+  ]
+}

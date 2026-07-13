@@ -1,0 +1,39 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.~lock.*#
+*.swp
+
+# Secrets — never commit real keys
+.env
+.env.*
+!.env.example
+**/secrets/*
+!**/secrets/.gitkeep
+*.pem
+*.p8
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/build/
+app/.pub-cache/
+app/pubspec.lock
+**/*.g.dart.bak
+
+# Supabase
+supabase/.branches/
+supabase/.temp/
+
+# Node (edge functions tooling)
+node_modules/
+dist/
+
+# Build / logs
+*.log
+coverage/
