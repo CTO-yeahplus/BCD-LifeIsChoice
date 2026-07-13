@@ -1819,7 +1819,7 @@
       "priority": "P1",
       "depends_on": [],
       "dod": "시즌별 신작·매출 사이클",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     },
