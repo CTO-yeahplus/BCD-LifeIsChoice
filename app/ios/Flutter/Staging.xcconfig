@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+APP_DISPLAY_NAME = BCD Staging
+BUNDLE_ID_SUFFIX = .staging

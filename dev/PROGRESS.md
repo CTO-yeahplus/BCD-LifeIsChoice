@@ -4,10 +4,17 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 107 · in_progress: 0 · done: 0 · blocked: 1
+- pending: 105 · in_progress: 0 · done: 0 · blocked: 3
 - 현재 스프린트: S0 (파운데이션 & 이미지 PoC)
 
 ---
+
+### 2026-07-13 02:40 UTC — 실행 #2: S0.1.2, S0.2.1 착수 → 둘 다 blocked
+- `S0.1.2`(Flutter 모노레포+flavor+Riverpod): 샌드박스 네트워크가 github.com만 허용해(pub.dev·storage.googleapis.com·dl.google.com 차단) Flutter SDK 자체를 못 받아 `flutter create`/`pub get`/`run` 실행·검증 불가. `app/lib` 전체(3-flavor 엔트리포인트, bootstrap, Riverpod env provider, --dart-define 기반 Supabase 배선), `test/widget_test.dart`, `pubspec.yaml`, Android 3-flavor Gradle 전체(build.gradle×2, settings.gradle, AndroidManifest, MainActivity.kt, styles/launch_background, gradle-wrapper.properties), iOS 3종 xcconfig, `app/README.md`(사람 작업 절차)는 자율 구현 완료.
+- `S0.2.1`(스토리 그래프 스키마): `supabase/migrations/20260713010000_story_graph_schema.sql`(10테이블: works/characters/episodes/story_nodes/choices/story_edges/flags/flag_effects/endings/ending_conditions, GDD §3 전 항목 매핑 + 발행콘텐츠 공개읽기 RLS) + `supabase/STORY_GRAPH_ERD.md` 완성. `pglast`(libpg_query)로 전체 55문 구문 파싱 검증 완료(PARSE_OK). 단, 실제 DB 미보유(S0.1.1과 동일 블로커)로 적용(`supabase db push`) 자체는 미검증.
+- 둘 다 상태: `blocked`. 공통 근본 원인: (1) S0.1.2는 샌드박스 네트워크 allowlist, (2) S0.2.1은 S0.1.1의 Supabase 프로젝트 미생성. 세부는 `backlog_state.json` note 참고.
+- 다음 후보: `S0.1.3`(S0.1.1·S0.1.2 의존이라 여전히 blocked 상속) 대신 `S0.3.1`(이미지 API PoC) → `S0.4.1`(S0.1.1 의존, blocked 상속)도 skip 예상. 실질적 다음 workable: `S0.3.1`.
+- ⏳ push 대기: `.env`에 GitHub 크리덴셜 미설정. 로컬 커밋만 유지.
 
 ### 2026-07-13 02:17 UTC — 실행 #1: S0.1.1 착수 → blocked
 - `S0.1.1` (Supabase 3환경 + 시크릿 관리): 외부 Supabase 계정/프로젝트 필요로 100% 완료 불가. 가능한 부분 자율 구현:

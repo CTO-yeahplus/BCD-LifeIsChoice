@@ -32,9 +32,9 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "flutter run --flavor dev 3환경 빌드 성공",
-      "status": "pending",
+      "status": "blocked",
       "commit": null,
-      "note": null
+      "note": "샌드박스 네트워크 allowlist가 github.com만 허용(pub.dev/storage.googleapis.com/dl.google.com 차단)해 Flutter SDK 자체를 초기화할 수 없어 flutter create/pub get/run을 실행·검증하지 못함. 자율 구현 완료분: app/lib 전체(main_dev/staging/prod.dart, bootstrap.dart, app.dart, core/env/{flavor,env_config,env_provider}.dart — --dart-define 기반 3환경 Supabase 배선, .env.example 키 네이밍과 1:1 대응), test/widget_test.dart, pubspec.yaml(flutter_riverpod, supabase_flutter 등), Android 3-flavor Gradle 전체(settings.gradle/build.gradle/app/build.gradle productFlavors dev·staging·prod, AndroidManifest, MainActivity.kt, styles/launch_background, gradle-wrapper.properties), iOS Dev/Staging/Prod.xcconfig, app/README.md(사람 작업 절차 상세). 사람이 할 일: 로컬(네트워크 제약 없는 머신)에서 Flutter SDK 설치 후 `cd app && flutter create --org co.yeahplus --project-name bcd .`(기존 flavor 설정 파일은 skip)로 생성 파일(gradle wrapper jar, ic_launcher, local.properties, ios/Runner.xcodeproj) 보강 → `flutter pub get` → `flutter run --flavor {dev,staging,prod}`로 3환경 빌드 검증. iOS는 Xcode에서 Dev/Staging/Prod 스킴 3개를 xcconfig에 연결하는 GUI 작업 추가 필요(pbxproj 미생성 상태라 자율 편집 불가)."
     },
     {
       "id": "S0.1.3",
@@ -65,9 +65,9 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "ERD+마이그레이션 적용, GDD §3 표현 가능",
-      "status": "pending",
+      "status": "blocked",
       "commit": null,
-      "note": null
+      "note": "스키마·ERD 자율 구현 완료: supabase/migrations/20260713010000_story_graph_schema.sql(works/characters/episodes/story_nodes/choices/story_edges/flags/flag_effects/endings/ending_conditions 10테이블, GDD §3 전 항목 매핑 — 3계층 선택 tier check, 지연발현 flag_effects.trigger_mode, 엔딩등급+히든조건, 발행콘텐츠 공개읽기 RLS), supabase/STORY_GRAPH_ERD.md(관계도+GDD 매핑표). pglast(libpg_query, Postgres 공식 SQL 파서)로 전체 55문 구문 파싱 검증(PARSE_OK) 완료. 다만 실제 DB 미보유(S0.1.1과 동일 블로커)로 `supabase db push` 적용 자체는 못 함 — S0.1.1의 Supabase 3프로젝트 생성 후 dev 환경에 가장 먼저 적용해 실제 검증 필요. 창작자 쓰기 RLS 정책은 auth 체계 확정 스토리(미배정)에서 추가 예정."
     },
     {
       "id": "S0.2.2",
