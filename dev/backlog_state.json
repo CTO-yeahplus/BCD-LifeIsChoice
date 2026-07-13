@@ -1599,7 +1599,7 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "스토어 페이지 완성",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     },
