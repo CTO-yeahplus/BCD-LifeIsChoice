@@ -1,0 +1,13 @@
+# Flutter 공식 codegen(l10n) 설정. `flutter pub get` 시 `generate: true`(pubspec.yaml)와
+# 함께 자동으로 lib/l10n/app_localizations.dart 를 생성한다. 이 생성 파일은 저장소에 커밋하지 않는다
+# (.gitignore 참고) — 빌드 시점마다 ARB 원본에서 재생성되는 것이 정본이다.
+#
+# 기준 로케일은 한국어(ko)다. MVP 타깃이 한국 20~30대 여성이라(02_MVP_스펙정의.md §1)
+# ko가 template-arb-file이며, 다른 로케일은 ko 키를 기준으로 번역을 채워 넣는다.
+# 확장 로드맵(국내 → 일본 → 동남아/영어권)은 dev/../ops/LOCALIZATION_PLAN.md 참고.
+arb-dir: lib/l10n
+template-arb-file: app_ko.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+untranslated-messages-file: lib/l10n/untranslated.txt
+nullable-getter: false

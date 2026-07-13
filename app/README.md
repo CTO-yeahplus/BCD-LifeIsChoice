@@ -19,7 +19,10 @@
    이 명령은 `android/`·`ios/`에 **이미 커밋된 flavor 설정을 덮어쓰지 않는 파일들**(gradle wrapper jar, `local.properties`,
    `ic_launcher` 아이콘, `Runner.xcodeproj` 등 gitignore된 생성 파일)만 채워 넣는다. 만약 `android/app/build.gradle`이나
    `android/settings.gradle` 등을 덮어쓰겠다고 물으면 **덮어쓰지 말고 skip** (이미 3-flavor 설정이 들어있음).
-3. `flutter pub get`
+3. `flutter pub get` — `pubspec.yaml`의 `flutter: generate: true`와 `l10n.yaml` 설정에 따라 이 시점에 자동으로
+   `lib/l10n/app_localizations.dart`가 ARB(`lib/l10n/app_ko.arb`가 기준 로케일, `app_en.arb`는 로드맵용 스텁)에서
+   생성된다. 생성 파일은 gitignore 대상이라 저장소에는 없다(S5.1.3 — `ops/LOCALIZATION_PLAN.md` 참고). 이 단계가
+   실패하면 `flutter gen-l10n`을 수동으로 한 번 실행.
 4. 3환경 실행 (Supabase 값은 `dev/infra/SUPABASE_SETUP.md` 참고, S0.1.1 완료 후):
    ```bash
    flutter run --flavor dev --target lib/main_dev.dart \
@@ -49,6 +52,8 @@ lib/
   app.dart                                               # MaterialApp 루트
   core/env/                                              # Flavor enum, EnvConfig(--dart-define 기반)
   features/home/presentation/home_screen.dart            # 스캐폴딩 검증용 placeholder 화면
+  l10n/app_ko.arb, app_en.arb                            # 로컬라이징 원본(ARB). app_localizations.dart는 codegen
+l10n.yaml                                                 # flutter gen-l10n 설정 (S5.1.3)
 android/app/build.gradle                                 # flavorDimensions "env": dev/staging/prod
 ios/Flutter/{Dev,Staging,Prod}.xcconfig                  # iOS flavor 설정 시작점(Xcode 스킴 연결은 사람 작업)
 ```
@@ -60,3 +65,4 @@ ios/Flutter/{Dev,Staging,Prod}.xcconfig                  # iOS flavor 설정 시
 - [x] Android 3-flavor Gradle 설정(applicationId suffix, 앱 이름 리소스까지 자동 분기)
 - [ ] **`flutter run --flavor dev` 빌드 성공 자체는 미검증** — 사람이 로컬에서 위 절차대로 1회 실행 필요
 - [ ] iOS Xcode 스킴 3종 연결 — 사람이 Xcode에서 1회 작업 필요
+- [x] (S5.1.3) l10n 파이프라인 배선(`flutter_localizations` + `intl` + `l10n.yaml` + ARB 2개) — `flutter pub get` codegen 자체는 미검증(동일한 네트워크 제약)

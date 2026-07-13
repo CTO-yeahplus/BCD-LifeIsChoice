@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "appTitle": "BCD",
+  "homeEnvLabel": "Environment: {flavorName}",
+  "homeSupabaseConfigured": "Supabase connected: {url}",
+  "homeSupabaseNotConfigured": "Supabase not configured — see dev/infra/SUPABASE_SETUP.md"
+}

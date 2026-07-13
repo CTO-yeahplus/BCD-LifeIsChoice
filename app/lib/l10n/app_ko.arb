@@ -1,0 +1,30 @@
+{
+  "@@locale": "ko",
+  "appTitle": "BCD",
+  "@appTitle": {
+    "description": "앱 이름. 스토어 등록명(ops/aso/STORE_LISTING_KO.md)과 일치시킨다."
+  },
+  "homeEnvLabel": "환경: {flavorName}",
+  "@homeEnvLabel": {
+    "description": "홈 화면 스캐폴딩 플레이스홀더 — 현재 실행 환경(dev/staging/prod) 표시",
+    "placeholders": {
+      "flavorName": {
+        "type": "String",
+        "example": "dev"
+      }
+    }
+  },
+  "homeSupabaseConfigured": "Supabase 연결 설정됨: {url}",
+  "@homeSupabaseConfigured": {
+    "description": "Supabase 환경변수가 주입된 경우 표시",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSupabaseNotConfigured": "Supabase 미설정 — dev/infra/SUPABASE_SETUP.md 참고",
+  "@homeSupabaseNotConfigured": {
+    "description": "Supabase 환경변수가 비어있는 경우 표시"
+  }
+}

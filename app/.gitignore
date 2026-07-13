@@ -9,6 +9,11 @@ build/
 *.g.dart
 *.freezed.dart
 
+# l10n codegen (flutter pub get 시 l10n.yaml 기준 ARB 원본에서 자동 재생성)
+lib/l10n/app_localizations.dart
+lib/l10n/app_localizations_*.dart
+lib/l10n/untranslated.txt
+
 # Android
 android/.gradle/
 android/captures/
