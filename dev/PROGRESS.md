@@ -4,13 +4,36 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 101 · in_progress: 0 · done: 0 · blocked: 7
+- pending: 100 · in_progress: 0 · done: 0 · blocked: 8
 - 현재 스프린트: S0 (파운데이션 & 이미지 PoC) — S0~S3의 무의존 스토리(S0.1.1/S0.1.2/S0.2.1/S0.3.1)가
   모두 blocked라 해당 스프린트 대역 신규 착수 불가. §2 규칙(스프린트→우선순위→ID)에 따라
-  의존성 없는 후속 스프린트 스토리로 순번이 넘어감.
+  의존성 없는 후속 스프린트 스토리로 순번이 넘어감. 무의존(depends_on:[]) 후보 8건(S0.1.1/S0.1.2/S0.2.1/
+  S0.3.1/S3.4.2/S5.1.1/S5.1.3/S6.3.1) 전부 blocked, 나머지 92건은 이들에 의존해 상속 blocked/미착수 —
+  다음 실행 워커블 후보는 `S6.3.2`(depends_on:[], sprint S10 P2, 유일한 잔여 무의존 pending) 하나뿐.
 - 참고: 이번 실행(#6)에서 `allow_cowork_file_delete`가 Mac 경로가 아닌 **VM 경로**
   (`/sessions/<세션>/mnt/BCD/...`)를 요구한다는 것을 확인 — 이전 실행들의 삭제권한 관련 blocked
   기록에 이 방법을 시도했는지 여부는 불명확하나, 향후 실행은 이 방식으로 삭제권한을 우선 시도할 것.
+
+---
+
+### 2026-07-13 05:21 UTC — 실행 #7: S6.3.1 착수 → blocked
+- 후보 선정: `.env` 재확인(GitHub 크리덴셜만 SET, Supabase/이미지API/Claude API 전부 EMPTY), 샌드박스 네트워크
+  재테스트(pub.dev/storage.googleapis.com/api.openai.com/generativelanguage.googleapis.com/api.ideogram.ai 전부
+  프록시 403으로 여전히 차단) — S0.1.1/S0.1.2/S0.2.1/S0.3.1 재평가해도 blocked 유지 확인. §2 규칙대로 무의존
+  pending 중 최우선인 `S6.3.1`(시즌 이벤트·서브장르 확장, sprint 필드 S10 P1) 선택.
+- `S6.3.1`: 자율 구현 완료 —
+  - `ops/SEASON_SUBGENRE_EXPANSION_PLAN.md`: 로판 서브장르 4종(회귀/빙의/계약결혼/육아물) 정의+과금특성 매핑
+    (GDD §3.5 세계관 위저드 템플릿과 1:1), 12개월 4시즌 순환 캘린더 초안, 매출 사이클 측정 프레임워크(런칭스파이크·
+    서브장르별ARPPU·시즌간재방문율·편중도), 기존 스토리 연결점(S1.5.1/S4.1.3/S2.5.1/S1.1.2/S2.3.1/S3.2.1).
+  - `supabase/migrations/20260713060000_content_seasons.sql`: `works.subgenre_code` 통제어휘 컬럼(4종 CHECK) +
+    `content_seasons`/`season_work_assignments` 테이블 + 공개읽기 RLS. pglast(libpg_query)로 14문 전체 PARSE_OK.
+  - `supabase/STORY_GRAPH_ERD.md`: 관계도에 신규 테이블·컬럼 반영.
+- 상태: `blocked`. 사유: DoD("시즌별 신작·매출 사이클")는 정의상 제품 정식출시 후 최소 1개 시즌(8주) 경계를 통과한
+  실매출 데이터가 있어야 판정 가능 — S0.1.1(DB)·S4.1.3(시드계약)·S3.2.1(KPI대시보드) 선행 및 실운영 트래픽 필요.
+  `supabase db push` 실적용도 S0.1.1 미해결로 미검증(구문 파싱만 완료).
+- 다음 후보: `S6.3.2`(LoRA 마이그레이션 검토, 유일한 잔여 무의존 pending). 그 이후엔 무의존 후보 소진 — S0 파운데이션
+  4건(S0.1.1/S0.1.2/S0.2.1/S0.3.1) 또는 브랜드명/개발자계정 등 사람 조치 중 하나가 풀려야 새 워커블 스토리 발생.
+- ✅ push: 아래 최종 커밋에서 시도(`.env` GitHub 크리덴셜 사용, 토큰은 마스킹).
 
 ---
 
