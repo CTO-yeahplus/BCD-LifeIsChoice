@@ -97,7 +97,7 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "각 API로 앵커 시트(정면·측면·표정6종) 생성",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     },
