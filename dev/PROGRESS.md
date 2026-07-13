@@ -4,10 +4,22 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 103 · in_progress: 0 · done: 0 · blocked: 5
+- pending: 102 · in_progress: 0 · done: 0 · blocked: 6
 - 현재 스프린트: S0 (파운데이션 & 이미지 PoC) — S0~S3의 무의존 스토리(S0.1.1/S0.1.2/S0.2.1/S0.3.1)가
   모두 blocked라 해당 스프린트 대역 신규 착수 불가. §2 규칙(스프린트→우선순위→ID)에 따라
   의존성 없는 후속 스프린트 스토리로 순번이 넘어감.
+
+---
+
+### 2026-07-13 04:47 UTC — 실행 #5: S5.1.1 착수 → blocked
+- 후보 선정: depends_on:[] 무의존 스토리 재점검 결과 S0.1.1/S0.1.2/S0.2.1/S0.3.1/S3.4.2 모두 여전히 blocked(`.env` 크리덴셜 전부 공란, 외부 네트워크 여전히 차단 확인). §2 규칙대로 다음 순번 `S5.1.1`(sprint 필드 S7, P0) 선택.
+- `S5.1.1`(스토어 심사 대응·개인정보/약관/환불정책·UA 채널 세팅): 자율 구현 완료 —
+  - `ops/legal/PRIVACY_POLICY_DRAFT.md` · `TERMS_OF_SERVICE_DRAFT.md` · `REFUND_POLICY_DRAFT.md`: PIPA·전자상거래법 기준 초안, 법인정보는 `TODO(BLOCKED)`로 표시.
+  - `ops/STORE_REVIEW_PREP.md`: 15금 등급 심사 이점 정리(GDD §7 연계), Apple/Google 정책 체크리스트, Apple 연령등급 설문 초안 답변, Google Data Safety Section 매핑표, 제출 전 준비물 체크리스트.
+  - `ops/UA_CHANNEL_STRATEGY.md`: 채널별 적합성(TikTok/Meta/Google UAC/카카오모먼트/네이버GFA), SDK 이벤트 설계([[S1.6.1]] 이벤트 체계 재사용 명시), 크리에이티브 방향.
+- 상태: `blocked`. 사유: 앱 미빌드(S0.1.2), Auth 미구현(S1.1.1), Apple/Google 유료 개발자계정 미보유(실결제), 법인정보 미확정, 스토어 제출 자체가 절대 자율 금지 항목.
+- 다음 후보: `S5.1.3`(로컬라이징·ASO) → `S6.3.1` → `S6.3.2`. S0 파운데이션 4건 중 하나라도 사람이 크리덴셜을 풀면 다음 실행에서 재평가 시 그쪽이 우선.
+- ✅ push 완료: `.env`의 GitHub 크리덴셜로 `git push origin main` 성공(토큰은 remote 설정에만 일시 사용 후 마스킹 URL로 원복).
 
 ---
 

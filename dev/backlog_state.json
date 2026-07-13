@@ -1567,9 +1567,9 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "애플/구글 정식 심사 통과",
-      "status": "in_progress",
-      "commit": null,
-      "note": null
+      "status": "blocked",
+      "commit": "e1e7acd",
+      "note": "실행#5 자율구현: 개인정보처리방침/이용약관/환불정책 초안(ops/legal/), Apple/Google 심사 체크리스트+연령등급/Data Safety 설문 초안, UA 채널 전략(ops/STORE_REVIEW_PREP.md, ops/UA_CHANNEL_STRATEGY.md). blocked 사유: (1) 앱 미빌드(S0.1.2)로 스크린샷·테스트계정 불가, (2) Auth 미구현(S1.1.1)으로 계정삭제 UX 불가, (3) Apple/Google 유료 개발자계정 미보유(실결제, 사람 필요), (4) 법인/사업자 정보 미확정으로 개인정보처리방침 게시 불가, (5) 스토어 제출 자체가 룰북 절대 자율 금지 항목."
     },
     {
       "id": "S5.1.2",
