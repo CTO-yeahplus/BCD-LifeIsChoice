@@ -1,0 +1,45 @@
+# Supabase CLI 로컬 개발 설정 (S0.1.1)
+# 이 파일은 로컬 개발 환경(`supabase start`)을 위한 것이며,
+# dev/staging/prod 실제 프로젝트 연결 정보는 여기 두지 않는다 (시크릿은 .env / GitHub Actions secrets).
+# 참고: dev/infra/SUPABASE_SETUP.md
+
+project_id = "bcd"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = false
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = []
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false
+
+[edge_runtime]
+enabled = true
+
+[analytics]
+enabled = false

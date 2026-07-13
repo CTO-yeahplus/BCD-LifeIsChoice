@@ -17,9 +17,9 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "3환경 앱 접속 성공, 시크릿 Secret Manager 관리",
-      "status": "pending",
+      "status": "blocked",
       "commit": null,
-      "note": null
+      "note": "Supabase 프로젝트 3개(dev/staging/prod) 생성 및 URL/anon key/service role key 필요(외부 계정). 자율 구현 완료: supabase/config.toml, 베이스라인 마이그레이션(20260713000000_init_extensions.sql), 헬스체크 Edge Function(supabase/functions/health), 3환경 연결검증 스크립트(scripts/check_env.sh), 설정 가이드(dev/infra/SUPABASE_SETUP.md), .env.example에 STAGING/PROD service role key 키 추가. 사람이 .env 채운 뒤 scripts/check_env.sh 실행하면 즉시 검증 가능."
     },
     {
       "id": "S0.1.2",
