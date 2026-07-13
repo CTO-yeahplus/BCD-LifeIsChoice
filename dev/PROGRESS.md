@@ -4,8 +4,17 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 105 · in_progress: 0 · done: 0 · blocked: 3
+- pending: 104 · in_progress: 0 · done: 0 · blocked: 4
 - 현재 스프린트: S0 (파운데이션 & 이미지 PoC)
+
+---
+
+### 2026-07-13 02:54 UTC — 실행 #3: S0.3.1 착수 → blocked
+- `S0.3.1`(이미지 API 후보 2~3종 실배선 + character ref 검증): 2026-07 시점 조사로 후보 확정 — OpenAI `gpt-image-2`(images.edit, 레퍼런스 최대 16장), Google `gemini-3.1-flash-image`(Nano Banana 2, 레퍼런스 최대 14장·최대 5인 동일성), Ideogram 4.0(`character_reference_images` 파라미터, 캐릭터 동일성 전용 기능). Midjourney는 공식 API 부재로 제외.
+- 자율 구현 완료: `art/image_poc/`(공용 인터페이스 `types.js`, 프롬프트 빌더 `prompts.js`, 3개 provider 클라이언트, mock 클라이언트, CLI 러너 `runAnchorPoC.js`), `test/dryRun.test.js`(`node --test` 6/6 통과 — 8샷 순회·mock 파일생성·blocked 에러 메시지·15금 정책 문구 포함 검증), `art/image_poc/README.md`, 루트 `.env.example`에 3개 키 추가, `.gitignore`에 PoC 산출물 제외 규칙 추가.
+- 상태: `blocked`. 사유: (1) 3개 API 키 전부 미보유, (2) 이번 실행 샌드박스가 `api.openai.com`/`generativelanguage.googleapis.com`/`api.ideogram.ai`를 네트워크 allowlist로 차단(`blocked-by-allowlist`) — 키가 있어도 이 샌드박스에서는 실호출 검증 불가. CI(S0.1.3)나 사람 로컬 환경에서는 제약이 없을 가능성 높음.
+- 다음 후보: 나머지 workable 없음(`S0.1.3`/`S0.2.2`/`S0.4.1`/`S0.3.2`는 모두 blocked 스토리에 의존해 상속 대기). 사람이 Supabase 프로젝트 생성(S0.1.1) 또는 이미지 API 키(S0.3.1) 중 하나만 풀어도 다음 실행이 실질 진전 가능.
+- ⏳ push 대기: `.env`에 GitHub 크리덴셜 미설정. 로컬 커밋만 유지.
 
 ---
 

@@ -1,0 +1,18 @@
+{
+  "name": "bcd-image-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "S0.3.1 — 이미지 API 후보(OpenAI GPT Image 2 / Google Gemini Nano Banana 2 / Ideogram 4.0) 실배선 PoC. 캐릭터 앵커 시트(정면·측면·표정6종=8컷)를 각 API로 생성해 character reference 일관성을 비교한다.",
+  "scripts": {
+    "poc:dry-run": "node src/runAnchorPoC.js --provider=mock",
+    "poc:openai": "node src/runAnchorPoC.js --provider=openai",
+    "poc:gemini": "node src/runAnchorPoC.js --provider=gemini",
+    "poc:ideogram": "node src/runAnchorPoC.js --provider=ideogram",
+    "poc:all": "node src/runAnchorPoC.js --provider=all",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -37,3 +37,7 @@ dist/
 # Build / logs
 *.log
 coverage/
+
+# Image API PoC 생성물 (실행마다 재생성, 커밋 대상 아님)
+art/image_poc/output/
+art/image_poc/node_modules/
