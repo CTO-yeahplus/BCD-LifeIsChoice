@@ -1567,7 +1567,7 @@
       "priority": "P0",
       "depends_on": [],
       "dod": "애플/구글 정식 심사 통과",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     },
