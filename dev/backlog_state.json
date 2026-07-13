@@ -1834,9 +1834,9 @@
       "priority": "P2",
       "depends_on": [],
       "dod": "마이그레이션 타당성 리포트",
-      "status": "in_progress",
+      "status": "done",
       "commit": null,
-      "note": null
+      "note": "ops/LORA_MIGRATION_FEASIBILITY.md — API vs 자체 LoRA 비교, 2026-07 시장가 기준 손익분기(월 4,300~30,000장) 추정, 재검토 트리거 5종, 마이그레이션 경로 명시. 실사용 KPI 데이터로 손익분기 재검증은 S3.2.1 이후 후속."
     }
   ]
 }
