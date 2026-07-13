@@ -15,6 +15,8 @@ works 1───* flags (characters 0..1 — affinity_gauge 전용)
 choices/story_nodes 1───* flag_effects *───1 flags
 works 1───* endings *───1 story_nodes(ending_node_id) *───0..1 characters(route_character_id)
 endings 1───* ending_conditions *───1 flags
+works *───0..1 subgenre_code (통제어휘: regression/possession/contract/childcare, S6.3.1)
+content_seasons 1───* season_work_assignments *───1 works (S6.3.1, migration 20260713060000)
 ```
 
 ## GDD §3 요구사항 ↔ 스키마 매핑
