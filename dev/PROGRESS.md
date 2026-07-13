@@ -4,8 +4,23 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 104 · in_progress: 0 · done: 0 · blocked: 4
-- 현재 스프린트: S0 (파운데이션 & 이미지 PoC)
+- pending: 103 · in_progress: 0 · done: 0 · blocked: 5
+- 현재 스프린트: S0 (파운데이션 & 이미지 PoC) — S0~S3의 무의존 스토리(S0.1.1/S0.1.2/S0.2.1/S0.3.1)가
+  모두 blocked라 해당 스프린트 대역 신규 착수 불가. §2 규칙(스프린트→우선순위→ID)에 따라
+  의존성 없는 후속 스프린트 스토리로 순번이 넘어감.
+
+---
+
+### 2026-07-13 03:11 UTC — 실행 #4: S3.4.2 착수 → blocked
+- 후보 선정: S0~S3 전 스프린트에서 무의존(`depends_on: []`) 스토리가 이미 blocked(S0.1.1/S0.1.2/S0.2.1/S0.3.1) 상태이고 그 외 S0~S3 스토리는 전부 이들에 의존해 상속 blocked. §2 규칙(스프린트→우선순위→ID)대로 다음 순번인 `S3.4.2`(sprint 필드 S4, depends_on 없음)를 선택.
+- `S3.4.2`(히든 엔딩 힌트 은닉 + 최초발견자 이벤트 리허설): 자율 구현 완료 —
+  - `supabase/migrations/20260713020000_hidden_ending_discovery.sql`: `ending_hints`(힌트 은닉 규칙: 시도횟수/플래그 조건), `ending_discovery_counters` + `player_ending_discoveries` + `record_ending_discovery()` SQL 함수(행잠금 기반 원자적 순번 발급 → 최초발견자 판정), `ending_discovery_public_stats` 뷰, RLS 정책. pglast 파싱 검증 완료(19 statements, PARSE_OK). S0.2.1 스키마(미적용) 위에 쌓는 구조라 실 DB 적용은 미검증.
+  - `supabase/functions/ending-discovery/index.ts`: Edge Function 스텁(플레이어 인증 → 자격 검증 → RPC 호출 → 최초발견자 이벤트 로그). `player_flags`(S0.2.2 미확정) 대조 로직과 보상·알림 연동에 `TODO(BLOCKED)` 2곳.
+  - `ops/hidden_ending_rehearsal/`: SQL 함수와 동형인 in-memory 로직(`rehearsal.mjs`) + `node --test` 스위트(`rehearsal.test.mjs`) 12/12 통과 — 단일/재발견 멱등성, 엔딩별 독립 카운팅, 동시 요청 100명 순번 무결성(중복·누락 없음, 최초발견자 정확히 1명), 10회 반복 동시성, 힌트 노출 6개 경계조건 모두 검증.
+  - `ops/HIDDEN_ENDING_HINT_POLICY.md`: 힌트 은닉 규칙·최초발견자 이벤트 플로우·리허설 결과 표·잔여 blocked 사유 문서화.
+- 상태: `blocked`. 사유: DoD("커뮤니티 UGC 발생 관측")는 정의상 프로덕트 출시 + 실사용자 트래픽이 있어야 관측 가능 — 코드로 대체 불가능한 항목. 추가로 (1) Supabase 프로젝트 미보유(S0.1.1), (2) S0.2.2 player_flags 스키마 미확정으로 Edge Function 자격검증이 스텁 상태.
+- 다음 후보: `S5.1.1`(스토어 심사 대응) → `S5.1.3`(로컬라이징·ASO) → `S6.3.1`/`S6.3.2`. 단, S0 파운데이션 4건(S0.1.1/S0.1.2/S0.2.1/S0.3.1) 중 하나라도 사람이 크리덴셜을 풀면 다음 실행에서 그쪽이 우선순위상 더 앞설 수 있음(§2 규칙상 낮은 스프린트 우선) — 실제로는 스프린트 넘버가 낮아도 현재 blocked이므로 재평가 시점에 pending으로 복귀해야 후보에 다시 포함됨.
+- ⏳ push 대기: `.env`에 GitHub 크리덴셜 미설정. 로컬 커밋만 유지.
 
 ---
 

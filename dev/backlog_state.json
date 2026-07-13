@@ -1382,9 +1382,9 @@
       "priority": "P1",
       "depends_on": [],
       "dod": "커뮤니티 UGC 발생 관측",
-      "status": "in_progress",
+      "status": "blocked",
       "commit": null,
-      "note": null
+      "note": "자율 구현 완료: supabase/migrations/20260713020000_hidden_ending_discovery.sql(ending_hints/ending_discovery_counters/player_ending_discoveries/record_ending_discovery() SQL함수/ending_discovery_public_stats 뷰, pglast 파싱 검증 19문 PARSE_OK), supabase/functions/ending-discovery/index.ts(Edge Function 스텁), ops/hidden_ending_rehearsal/(오프라인 동시성 리허설, node --test 12/12 통과), ops/HIDDEN_ENDING_HINT_POLICY.md(정책 문서). 필요한 것: (1) Supabase 프로젝트(S0.1.1), (2) S0.2.2 player_flags 스키마 확정 후 Edge Function 자격검증 로직 교체, (3) 재화지급/커뮤니티알림 인프라, (4) 실제 DoD(커뮤니티 UGC 발생 관측)는 프로덕트 출시+실사용자 트래픽 필요 — 정의상 사람 확인 항목."
     },
     {
       "id": "S4.1.1",
