@@ -1382,7 +1382,7 @@
       "priority": "P1",
       "depends_on": [],
       "dod": "커뮤니티 UGC 발생 관측",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     },
