@@ -1834,7 +1834,7 @@
       "priority": "P2",
       "depends_on": [],
       "dod": "마이그레이션 타당성 리포트",
-      "status": "pending",
+      "status": "in_progress",
       "commit": null,
       "note": null
     }
