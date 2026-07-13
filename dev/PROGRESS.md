@@ -4,10 +4,42 @@
 > 상태 원장: `backlog_state.json` · 총 108 스토리 · 간격 30분.
 
 ## 진행률
-- pending: 102 · in_progress: 0 · done: 0 · blocked: 6
+- pending: 101 · in_progress: 0 · done: 0 · blocked: 7
 - 현재 스프린트: S0 (파운데이션 & 이미지 PoC) — S0~S3의 무의존 스토리(S0.1.1/S0.1.2/S0.2.1/S0.3.1)가
   모두 blocked라 해당 스프린트 대역 신규 착수 불가. §2 규칙(스프린트→우선순위→ID)에 따라
   의존성 없는 후속 스프린트 스토리로 순번이 넘어감.
+- 참고: 이번 실행(#6)에서 `allow_cowork_file_delete`가 Mac 경로가 아닌 **VM 경로**
+  (`/sessions/<세션>/mnt/BCD/...`)를 요구한다는 것을 확인 — 이전 실행들의 삭제권한 관련 blocked
+  기록에 이 방법을 시도했는지 여부는 불명확하나, 향후 실행은 이 방식으로 삭제권한을 우선 시도할 것.
+
+---
+
+### 2026-07-13 04:56 UTC — 실행 #6: S5.1.3 착수 → blocked
+- 후보 선정: 무의존 workable 재점검 결과 S5.1.3(로컬라이징·ASO·스토어 메타, sprint S7 P0)이 §2 규칙상 최선순위.
+  `.env` 재확인 — GitHub 크리덴셜만 설정됨, Supabase/이미지API/Claude API 등 나머지 전부 여전히 공란(S0.1.1/S0.1.2/
+  S0.2.1/S0.3.1/S3.4.2/S5.1.1 재평가해도 blocked 유지).
+- `S5.1.3`(로컬라이징·ASO·스토어 메타): 자율 구현 완료 —
+  - `ops/aso/STORE_LISTING_KO.md`: Apple App Store + Google Play 스토어 카피(앱이름/부제/설명/키워드/프로모텍스트),
+    Apple 키워드 필드 100바이트 제한 python으로 실측 검증(98바이트).
+  - `ops/aso/ASO_KEYWORD_RESEARCH.md`: 경쟁앱(`01_경쟁앱_심층분석.md`) 기반 키워드 카테고리·포지셔닝 전략,
+    정량 데이터 부재 한계 명시.
+  - `ops/aso/STORE_ASSETS_SPEC.md`: 2026-07 시점 웹서치로 Apple(6.9"/6.7"/6.5"/iPad) + Google Play(폰/태블릿/
+    피처그래픽/아이콘) 정확 픽셀 사이즈 확인·반영, 5컷 스크린샷 스토리보드(GDD 기능 매핑).
+  - `ops/LOCALIZATION_PLAN.md`: KO(MVP 유일) → JA(Phase 2) → SEA/EN(Phase 3) 로드맵, UI 문자열 vs 창작자
+    스토리 콘텐츠 로컬라이징 워크플로 구분, 로판 장르 호칭/존댓말 문화적 고려사항.
+  - 앱 실코드: `app/pubspec.yaml`(flutter_localizations+intl+generate:true), `app/l10n.yaml`,
+    `app/lib/l10n/app_ko.arb`(기준)+`app_en.arb`(파이프라인 검증용 스텁), `app.dart`/`home_screen.dart`에
+    `AppLocalizations` 배선. ARB JSON 유효성 python 검증 완료, `widget_test.dart` 기존 문자열과 호환 확인(생성
+    문자열이 기존 텍스트와 동일하도록 설계).
+- 상태: `blocked`. 사유: (1) 브랜드명 미확정("가칭 BCD"), (2) 앱 미빌드로 스크린샷 실촬영 불가, (3) iPad/태블릿
+  지원 여부 제품 미결정, (4) 창작자 콘텐츠 다국어 스키마 미설계, (5) 정량 ASO 데이터 없음, (6) 스토어 실제 등록은
+  절대 자율 금지 항목.
+- 부가 발견: **삭제권한 도구(`allow_cowork_file_delete`)는 Mac Finder 경로가 아니라 세션 VM 경로**
+  (`/sessions/<세션명>/mnt/BCD/...`)를 전달해야 동작함을 확인 — Mac 경로로는 계속 "mount 없음" 에러. 이번
+  실행에서 `dev/.run.lock` 삭제에 성공적으로 적용, `git commit` 중 발생한 stale `.git/HEAD.lock`도 함께 정리.
+- 다음 후보: `S6.3.1`(시즌 이벤트·서브장르 확장) → `S6.3.2`. S0 파운데이션 4건 또는 브랜드명 확정 중 하나라도
+  풀리면 다음 실행 재평가 시 그쪽이 §2 규칙상 우선될 수 있음.
+- ✅ push 예정(아래 최종 커밋에서 시도, `.env` GitHub 크리덴셜 사용).
 
 ---
 
